@@ -1,0 +1,46 @@
+@model TodoViewModel
+
+@{
+    ViewData["Title"] = "Gestionar tu lista de tareas";
+}
+
+<div class="panel panel-default todo-panel">
+  <div class="panel-heading">@ViewData["Title"]</div>
+
+  <table class="table table-hover">
+      <thead>
+          <tr>
+              <th>&#x2714;</th>
+              <th>Tarea</th>
+              <th>Fecha Límite</th>
+              <th>Acción</th>
+          </tr>
+      </thead>
+
+      <tbody>
+      @foreach (var item in Model.Items)
+      {
+          <tr>
+              <td>
+                  <form asp-action="CompleteItem" method="POST">
+                      <input type="checkbox" class="done-checkbox" onclick="this.form.submit()">
+                      <input type="hidden" name="id" value="@item.Id">
+                  </form>
+              </td>
+              <td>@item.Title</td>
+              <td>@item.DueAt.Humanize()</td>
+              <td>
+                  <form asp-action="DeleteItem" method="POST">
+                      <input type="hidden" name="id" value="@item.Id">
+                      <button type="submit" class="btn btn-danger btn-sm">Borrar</button>
+                  </form>
+              </td>
+          </tr>
+      }
+      </tbody>
+  </table>
+
+  <div class="panel-footer add-item-form">
+    @await Html.PartialAsync("AddItemPartial", new TodoItem())
+  </div>
+</div>

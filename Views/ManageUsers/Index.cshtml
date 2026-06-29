@@ -1,0 +1,41 @@
+@model AspNetCoreTodo.Models.ManageUsersViewModel
+
+@{
+    ViewData["Title"] = "Administrar usuarios";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Administradores</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <td>ID</td>
+            <td>Email</td>
+        </tr>
+    </thead>
+    @foreach (var user in Model.Administrators)
+    {
+        <tr>
+            <td>@user.Id</td>
+            <td>@user.Email</td>
+        </tr>
+    }
+</table>
+
+<h3>Todos los usuarios</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <td>ID</td>
+            <td>Email</td>
+        </tr>
+    </thead>
+    @foreach (var user in Model.Everyone)
+    {
+        <tr>
+            <td>@user.Id</td>
+            <td>@user.Email</td>
+        </tr>
+    }
+</table>

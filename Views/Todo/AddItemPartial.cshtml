@@ -1,0 +1,7 @@
+@model TodoItem
+
+<form asp-action="AddItem" method="POST">
+    <label asp-for="Title">Añadir una nueva tarea:</label>
+    <input asp-for="Title">
+    <button type="submit">Añadir</button>
+</form>
